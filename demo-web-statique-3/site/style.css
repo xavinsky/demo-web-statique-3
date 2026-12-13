@@ -1,0 +1,41 @@
+body {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  font-family: system-ui;
+  line-height: 1.5;
+  color: #222;
+}
+
+nav {
+  min-width: 12rem;
+  padding: 1rem;
+  border-right: 1px solid #ccc;
+}
+
+nav ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+nav ul ul {
+  padding-left: 1rem;
+}
+
+main {
+  flex: 1;
+  padding: 1rem 2rem;
+}
+
+a {
+  color: #0b57d0;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  font-weight: bold;
+  color: inherit;
+}

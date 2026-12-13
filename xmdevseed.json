@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "project": "demo-web-statique-3",
+  "dev_language": "mixed",
+  "ui_language": "fr",
+  "packaging": [
+    "local",
+    "docker"
+  ],
+  "docker_run": "container",
+  "installers": [],
+  "components": [
+    {
+      "role": "main",
+      "type": "web",
+      "name": "demo-web-statique-3",
+      "approach": "static",
+      "language": "html"
+    }
+  ],
+  "service": {},
+  "storage": {},
+  "repository": {
+    "git": true,
+    "remote": "github",
+    "visibility": "private",
+    "ci": true,
+    "publish": false,
+    "pages": true
+  },
+  "harness": [
+    "claude"
+  ]
+}

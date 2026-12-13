@@ -1,0 +1,58 @@
+name: Pages
+
+# Publie le site sur GitHub Pages, tant que Pages est activé sur le dépôt.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if reply=$(gh api "repos/$GITHUB_REPOSITORY/pages" 2>&1); then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          elif [[ $reply == *"HTTP 404"* ]]; then
+            echo "::notice::GitHub Pages n'est pas activé : make gh-pages-enable."
+          else
+            echo "$reply"
+            exit 1
+          fi
+      - if: steps.pages.outputs.enabled
+        uses: actions/checkout@v7
+      - if: steps.pages.outputs.enabled
+        run: make test-all
+      - if: steps.pages.outputs.enabled
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: demo-web-statique-3/site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.enabled
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
